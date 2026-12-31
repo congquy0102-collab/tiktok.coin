@@ -35,6 +35,67 @@
     <span class="at-symbol">@</span>
     <input type="text" id="user-id-input" placeholder="xuanhieu.no1">
 </div>
+					<div id="sample-profile" hidden>
+    <div class="sample-avatar">QA</div>
+
+    <div class="sample-info">
+        <strong id="sample-name"></strong>
+
+        <div class="sample-stats">
+            <div><b>136</b><small>Đang Follow</small></div>
+            <div><b>23</b><small>Follower</small></div>
+            <div><b>160</b><small>Thích</small></div>
+        </div>
+        <small>Hồ sơ mẫu · Mô phỏng</small>
+    </div>
+</div>
+
+<style>
+#sample-profile:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    margin-top: 12px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: white;
+}
+
+.sample-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #ececef;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+#sample-name {
+    font-size: 18px;
+}
+
+.sample-stats {
+    display: flex;
+    gap: 18px;
+    margin: 10px 0;
+}
+
+.sample-stats b {
+    display: block;
+    font-size: 16px;
+}
+
+.sample-info small {
+    display: block;
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+}
+</style>
                 </div>
 
                 <div class="notification-bar"><p>Recharge: Save up to 25% compared to in-app purchase</p></div>
