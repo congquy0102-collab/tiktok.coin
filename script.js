@@ -237,7 +237,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     rechargeAgainButton.addEventListener('click', resetInterface);
-    
+    userIdInput.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter') return;
+
+    event.preventDefault();
+
+    const username = this.value.trim().replace(/^@/, '');
+
+    if (!/^[a-zA-Z0-9_.]{1,24}$/.test(username)
+        || username.endsWith('.')) {
+        alert('ID TikTok không hợp lệ!');
+        return;
+    }
+
+    window.location.href =
+        'profile.html?username=' + encodeURIComponent(username);
+});
     initializeRandomCards();
 
 });
