@@ -237,21 +237,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     rechargeAgainButton.addEventListener('click', resetInterface);
-    userIdInput.addEventListener('keydown', function (event) {
-    if (event.key !== 'Enter') return;
+const sampleProfile =
+    document.getElementById('sample-profile');
 
-    event.preventDefault();
+const sampleName =
+    document.getElementById('sample-name');
 
-    const username = this.value.trim().replace(/^@/, '');
+userIdInput.addEventListener('input', function () {
+    const id = this.value.trim().replace(/^@/, '');
 
-    if (!/^[a-zA-Z0-9_.]{1,24}$/.test(username)
-        || username.endsWith('.')) {
-        alert('ID TikTok không hợp lệ!');
-        return;
+    if (id === 'demo_user') {
+        sampleName.textContent = 'Demo User';
+        sampleProfile.hidden = false;
+    } else {
+        sampleProfile.hidden = true;
     }
+});
 
-    window.location.href =
-        'profile.html?username=' + encodeURIComponent(username);
+rechargeAgainButton.addEventListener('click', () => {
+    sampleProfile.hidden = true;
 });
     initializeRandomCards();
 
